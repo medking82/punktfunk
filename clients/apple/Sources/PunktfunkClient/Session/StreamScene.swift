@@ -291,6 +291,8 @@ struct StreamScene: View {
             }
         }
         .onChange(of: captureEnabled, initial: true) { _, on in ring.takesInput = on }
+        // The host's answer lands after the press: the open ring's Send text follows it.
+        .onChange(of: model.clipboardEnabled) { ring.frame.objectWillChange.send() }
         // The map of the sides takes the pads and the pointer as the ring does.
         .onChange(of: ring.committed || model.mapNav != nil) { _, open in
             model.setRingOpen(open)
@@ -494,6 +496,8 @@ extension SessionModel {
             minimize: { streamSlot(.minimize, conn) },
             clipboardAvailable: { conn.hostSupportsClipboard && conn.canUseClipboard },
             toggleClipboard: { [weak self] in self?.toggleClipboardSync() },
+            sendTextRefusal: { [weak self] in self?.sendTextRefusal },
+            sendText: { [weak self] in self?.typing = true },
             sending: { [weak self] in self?.sending == true },
             copying: { [weak self] in self?.copying == true },
             stopSending: { [weak self] in self?.stopSending() },
@@ -520,9 +524,12 @@ extension View {
     }
 }
 
-/// Hand a slot only the stream view runs to this session's view.
-@MainActor private func streamSlot(_ slot: SlotId, _ conn: PunktfunkConnection) {
-    NotificationCenter.default.post(name: .punktfunkStreamSlot, object: conn, userInfo: ["slot": slot.id])
+/// Hand a slot only the stream view runs to this session's view. **Release input** toggles, unless
+/// `capture` names the state it should end in.
+@MainActor func streamSlot(_ slot: SlotId, _ conn: PunktfunkConnection, capture: Bool? = nil) {
+    var info: [String: Any] = ["slot": slot.id]
+    info["capture"] = capture
+    NotificationCenter.default.post(name: .punktfunkStreamSlot, object: conn, userInfo: info)
 }
 
 /// The wire pads the controller-mouse toggle acts on: the ring's opener, else every live pad.

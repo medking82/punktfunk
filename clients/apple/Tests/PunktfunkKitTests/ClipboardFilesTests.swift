@@ -36,8 +36,10 @@ final class ClipboardFilesTests: XCTestCase {
             note("offer \(seq) \(kinds.map(\.mime).joined(separator: " "))")
         }
         func clipFetch(seq: UInt32, mime: String, fileIndex: UInt32) -> UInt32? { nil }
-        func clipServe(reqId: UInt32, data: Data, last: Bool) {}
-        func clipCancel(id: UInt32) {}
+        func clipServe(reqId: UInt32, data: Data, last: Bool) {
+            note("serve \(reqId) \(String(decoding: data, as: UTF8.self))")
+        }
+        func clipCancel(id: UInt32) { note("cancel \(id)") }
         func nextClipboard(timeoutMs: UInt32) throws -> PunktfunkConnection.ClipEvent? {
             Thread.sleep(forTimeInterval: 0.005)
             return lock.withLock {
@@ -110,6 +112,35 @@ final class ClipboardFilesTests: XCTestCase {
                 "control true files true", "files 1 /tmp/a.pdf /tmp/Trip",
                 "offer 1 \(text) application/x-punktfunk-files", "control false files false",
             ])
+    }
+
+    /// Typed text crosses on its own offer: the host reads it, and nothing here is copied.
+    func testTypedTextIsServedWithoutTouchingThePasteboard() {
+        let host = FakeHost()
+        let pasteboard = FakePasteboard(types: [])
+        let before = pasteboard.changeCount
+        let sync = ClipboardSync(wire: host, pasteboard: pasteboard)
+        sync.start()
+        func settle(_ enough: ([String]) -> Bool) {
+            let deadline = Date(timeIntervalSinceNow: 5)
+            while !enough(host.said), Date() < deadline { Thread.sleep(forTimeInterval: 0.005) }
+        }
+        settle { $0.contains("offer 1 ") } // the pasteboard as it was at the start
+        sync.offer(text: "你好")
+        host.send(.fetchRequest(reqId: 7, seq: 2, fileIndex: 0, mime: text))
+        host.send(.fetchRequest(reqId: 8, seq: 2, fileIndex: 0, mime: "image/png"))
+        settle { $0.contains("cancel 8") }
+        sync.offer(text: "再见")
+        host.send(.fetchRequest(reqId: 9, seq: 2, fileIndex: 0, mime: text))
+        settle { $0.contains("cancel 9") }
+        sync.stop()
+        XCTAssertEqual(
+            host.said,
+            [
+                "control true files true", "offer 1 ", "offer 2 \(text)", "serve 7 你好",
+                "cancel 8", "offer 3 \(text)", "cancel 9", "control false files false",
+            ])
+        XCTAssertEqual(pasteboard.changeCount, before)
     }
 
     func testAConcealedCopyIsNeitherReadNorAnnounced() {

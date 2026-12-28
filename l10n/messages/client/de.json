@@ -676,6 +676,7 @@
 	"ring_pad_touch_only": "Der virtuelle Controller ist für Smartphones und Tablets",
 	"ring_pad_not_forwarded": "Controller-Eingaben sind in diesem Stream aus",
 	"ring_send_text_unavailable": "In dieser App noch nicht verfügbar. Nutze stattdessen die Tastatur.",
+	"ring_send_text_clipboard": "Teile die Zwischenablage, um Text an diesen Host zu senden",
 	"ring_swap_screens_unavailable": "Dieses Gerät hat nur einen Bildschirm",
 	"ring_clipboard_unavailable": "Auf diesem Gerät noch nicht verfügbar",
 	"ring_no_window": "Dieses Gerät hat kein Fenster",

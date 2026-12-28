@@ -16,13 +16,16 @@ enum ClipboardFormats {
     /// The uniform type of a copied file or folder.
     static let fileURL = "public.file-url"
 
+    /// Plain text, the one format every host takes.
+    static let text = "text/plain;charset=utf-8"
+
     /// Wire MIME ↔ uniform type identifier, in announce order.
     ///
     /// Original image formats sit beside the mandatory `image/png` floor rather than replacing it:
     /// a copied JPEG never balloons into PNG and a GIF keeps its animation, while a peer that can
     /// only place PNG still has something to take.
     static let table: [(wire: String, uti: String)] = [
-        ("text/plain;charset=utf-8", "public.utf8-plain-text"),
+        (text, "public.utf8-plain-text"),
         ("text/rtf", "public.rtf"),
         ("text/html", "public.html"),
         ("image/png", "public.png"),

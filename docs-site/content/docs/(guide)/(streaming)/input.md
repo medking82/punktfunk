@@ -101,6 +101,16 @@ and **F1** to **F12**. Swipe it sideways to see them all, and hold a key to repe
 **Alt**, **Shift** or **Win** to hold it for the next key: **Ctrl**, then **c**, sends Ctrl+C. Tap
 it again to let it go.
 
+The keyboard sends each key as you press it, so Chinese, Japanese, Korean and dictation need
+**Send text** in [quick actions](/docs/shortcuts#the-quick-action-dial) instead, on Android, iPhone
+and iPad. Write in the field that opens, then send it all at once. On an iPhone or iPad the field
+stays open for the next text, and with nothing in it the button presses **Enter** on the host.
+
+A GNOME host can't type any text itself ([what each host can
+type](/docs/support-matrix#things-both-ends-have-to-agree-on)), so an iPhone or iPad pastes it
+there. Turn on [**Share clipboard**](/docs/clipboard) for that host first. The text stays on the
+host's clipboard, and an app that doesn't paste with Ctrl+V, such as a terminal, won't take it.
+
 On Android 9 and 10 the row is at the top of the screen. On an iPad with a keyboard attached, the
 row shows alone at the bottom.
 

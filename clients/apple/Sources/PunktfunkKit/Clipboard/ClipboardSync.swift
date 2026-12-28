@@ -106,6 +106,8 @@ public final class ClipboardSync: NSObject {
     /// The files of the newest offer, held while the core may read them: Apple does not promise
     /// that the right to read a file outlives the URL that gave it.
     private var offeredFiles: [URL] = []
+    /// Text typed for the host, while the newest offer is of it and not of this device's pasteboard.
+    private var typed: Data?
     private var lastSeenChangeCount = 0
     /// The changeCount of the last pasteboard write WE made (echo suppression, and "do we still
     /// own the pasteboard" on teardown).
@@ -320,7 +322,20 @@ public final class ClipboardSync: NSObject {
             kinds.append(PunktfunkConnection.ClipKind(mime: ClipboardFormats.files))
         }
         offeredFiles = files
+        typed = nil
         connection.clipOffer(seq: offerSeq, kinds: kinds)
+    }
+
+    /// Put `text` on the host's clipboard, and leave this device's own as it is. It stays there
+    /// until the next copy on either side.
+    public func offer(text: String) {
+        stateLock.lock()
+        defer { stateLock.unlock() }
+        offerSeq &+= 1
+        offeredFiles = []
+        typed = Data(text.utf8)
+        connection.clipOffer(
+            seq: offerSeq, kinds: [PunktfunkConnection.ClipKind(mime: ClipboardFormats.text)])
     }
 
     // MARK: - Event handling (drain thread)
@@ -511,13 +526,16 @@ public final class ClipboardSync: NSObject {
     private func serveFetch(reqId: UInt32, seq: UInt32, mime: String) {
         stateLock.lock()
         let count = pasteboard.changeCount
+        let typed = typed
         // `installedRemote == nil` matters: installing the HOST's offer on our own pasteboard
         // updates the change count too, so without it a fetch for our promise would be served by
         // reading that promise — which fetches back from the host and blocks this queue on it.
-        let fresh = seq == offerSeq && count == lastSeenChangeCount && installedRemote == nil
+        let fresh = seq == offerSeq
+            && (typed != nil || count == lastSeenChangeCount && installedRemote == nil)
         stateLock.unlock()
         guard fresh, !stopped.isRaised,
-              let data = pasteboard.read(wire: mime, unchangedSince: count),
+              let data = typed.map({ mime == ClipboardFormats.text ? $0 : nil })
+                ?? pasteboard.read(wire: mime, unchangedSince: count),
               !stopped.isRaised, data.count <= Self.maxTransferBytes
         else {
             connection.clipCancel(id: reqId)

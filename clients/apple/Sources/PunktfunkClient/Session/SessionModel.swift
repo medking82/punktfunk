@@ -94,6 +94,7 @@ struct SessionUI {
     var virtualPadShown = false
     var clipboardEnabled = false
     var pickingFiles = false
+    var typing = false
     var isBackgrounded = false
     var backgroundDeadline: Date?
 }
@@ -359,7 +360,10 @@ final class SessionModel: ObservableObject {
 
     /// The ring is up: the pad belongs to it (flushed on the host, edges become navigation).
     func setRingOpen(_ open: Bool) {
-        if open { refreshStreamedGame() }
+        if open {
+            typing = false
+            refreshStreamedGame()
+        }
         withholdPads(open || consoleNav != nil)
         #if os(tvOS)
         remotePointer?.ringOpen = open
@@ -450,7 +454,7 @@ final class SessionModel: ObservableObject {
     #if !os(tvOS)
     /// The live session's clipboard bridge (design/clipboard-and-file-transfer.md §5), when the
     /// per-host toggle is on and the host advertises `HOST_CAP_CLIPBOARD`.
-    private var clipboardSync: ClipboardSync? { resources.part() }
+    var clipboardSync: ClipboardSync? { resources.part() }
     #endif
     /// Whether clipboard sync is live (host-acked `ClipState.enabled`) — drives the Stream menu
     /// item's title and the settings footnote. Always false on tvOS, which has no pasteboard.
@@ -1798,6 +1802,9 @@ final class SessionModel: ObservableObject {
         resources.add(sync, join: { sync.stop() })
     }
     #endif
+
+    /// The Send text bar is up.
+    var typing: Bool { get { ui.typing } set { ui.typing = newValue } }
 
     // MARK: Sending files
 

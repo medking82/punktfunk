@@ -660,6 +660,7 @@
 	"ring_pad_touch_only": "Il controller virtuale è pensato per telefoni e tablet",
 	"ring_pad_not_forwarded": "L’input del controller è disattivato per questo streaming",
 	"ring_send_text_unavailable": "Non ancora disponibile in questa app. Usa invece la tastiera.",
+	"ring_send_text_clipboard": "Attiva la condivisione appunti per inviare testo a questo host",
 	"ring_swap_screens_unavailable": "Questo dispositivo ha un solo schermo",
 	"ring_clipboard_unavailable": "Non ancora disponibile su questo dispositivo",
 	"ring_no_window": "Questo dispositivo non ha finestre",

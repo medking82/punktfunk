@@ -660,6 +660,7 @@
 	"ring_pad_touch_only": "El mando virtual es para móviles y tabletas",
 	"ring_pad_not_forwarded": "La entrada de mando está desactivada en esta transmisión",
 	"ring_send_text_unavailable": "Aún no está en esta app. De momento, usa el teclado.",
+	"ring_send_text_clipboard": "Comparte el portapapeles para enviar texto a este host",
 	"ring_swap_screens_unavailable": "Este dispositivo tiene una sola pantalla",
 	"ring_clipboard_unavailable": "Aún no disponible en este dispositivo",
 	"ring_no_window": "Este dispositivo no tiene ventana",

@@ -513,6 +513,7 @@
 	"ring_pad_touch_only": "Why Virtual controller is dimmed on a device without a touch screen.",
 	"ring_pad_not_forwarded": "Why the virtual controller, guide and quick access actions are dimmed.",
 	"ring_send_text_unavailable": "Why Send text is dimmed on a client without the typed-text path.",
+	"ring_send_text_clipboard": "Why Send text is dimmed: this host can only take the text through the shared clipboard, which is off.",
 	"ring_swap_screens_unavailable": "Why Swap screens is dimmed.",
 	"ring_no_controller": "Why Controller mouse or Controller type is dimmed.",
 	"ring_controller_only": "Why Controller mouse is dimmed: the host grants this device no pointer.",

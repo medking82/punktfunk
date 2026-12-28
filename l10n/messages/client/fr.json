@@ -660,6 +660,7 @@
 	"ring_pad_touch_only": "La manette virtuelle est réservée aux téléphones et tablettes",
 	"ring_pad_not_forwarded": "L’entrée manette est désactivée pour ce flux",
 	"ring_send_text_unavailable": "Pas encore dans cette appli. Utilisez plutôt le clavier.",
+	"ring_send_text_clipboard": "Activez le partage du presse-papiers pour envoyer du texte à cet hôte",
 	"ring_swap_screens_unavailable": "Cet appareil n’a qu’un seul écran",
 	"ring_clipboard_unavailable": "Pas encore disponible sur cet appareil",
 	"ring_no_window": "Cet appareil n’a pas de fenêtre",

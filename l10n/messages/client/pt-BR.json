@@ -660,6 +660,7 @@
 	"ring_pad_touch_only": "O controle virtual é para celulares e tablets",
 	"ring_pad_not_forwarded": "A entrada de controle está desativada nesta transmissão",
 	"ring_send_text_unavailable": "Ainda não disponível neste app. Use o teclado.",
+	"ring_send_text_clipboard": "Ative o compartilhamento da área de transferência para enviar texto a este host",
 	"ring_swap_screens_unavailable": "Este dispositivo tem uma tela",
 	"ring_clipboard_unavailable": "Ainda não disponível neste dispositivo",
 	"ring_no_window": "Este dispositivo não tem janela",
