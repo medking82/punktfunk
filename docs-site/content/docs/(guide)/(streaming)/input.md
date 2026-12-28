@@ -104,6 +104,10 @@ it again to let it go.
 On Android 9 and 10 the row is at the top of the screen. On an iPad with a keyboard attached, the
 row shows alone at the bottom.
 
+On an iPhone or iPad, the picture moves up while the keyboard covers it, so the pointer stays in
+view. Move the pointer and lift your finger, and the picture follows. It goes back when the keyboard
+closes.
+
 To choose what is in the row, open **Quick actions** in settings, then **Keyboard row**. Each button
 is a key or a quick action: tap one to change it. To move one, hold and drag it on Android, or tap
 **Edit** on an iPhone or iPad. **Show keyboard row** turns the whole row off.
